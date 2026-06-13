@@ -1,13 +1,15 @@
 {
     'name': 'HMS',
-    'version': '1.0',
+    'version': '1.1',
     'summary': 'Hospitals Management System',
-    'description': 'A module for managing hospital patients.',
+    'description': 'A module for managing hospital patients, departments, and doctors.',
     'category': 'Healthcare',
     'author': 'Wagih',
     'depends': ['base'],
     'data': [
-        'views/hms_patient_views.xml',
+        'views/hms_patient.xml',
+        'views/hms_department.xml',
+        'views/hms_doctor.xml',
     ],
     'installable': True,
     'application': True,
