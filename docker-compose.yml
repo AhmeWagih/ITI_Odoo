@@ -11,7 +11,7 @@ services:
     environment:
       - HOST=db
       - USER=odoo
-      - PASSWORD=odoo
+      - PASSWORD=****
   db:
     image: postgres:16
     environment:
