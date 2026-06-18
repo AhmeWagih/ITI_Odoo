@@ -5,11 +5,12 @@
     'description': 'A module for managing hospital patients, departments, and doctors.',
     'category': 'Healthcare',
     'author': 'Wagih',
-    'depends': ['base'],
+    'depends': ['base', 'crm'],
     'data': [
         'views/hms_patient.xml',
         'views/hms_department.xml',
         'views/hms_doctor.xml',
+        'views/res_partner.xml',
     ],
     'installable': True,
     'application': True,

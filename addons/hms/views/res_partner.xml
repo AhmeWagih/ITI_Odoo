@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherited Partner Form View -->
+        <record id="view_partner_form_inherit_hms" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.hms</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <!-- Related Patient in Misc group within Sales & Purchase tab -->
+                <xpath expr="//page[@name='sales_purchases']//group[@name='misc']" position="inside">
+                    <field name="related_patient_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherited Partner Tree View -->
+        <record id="view_partner_tree_inherit_hms" model="ir.ui.view">
+            <field name="name">res.partner.tree.inherit.hms</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <!-- Show website field in the list view -->
+                <xpath expr="//field[@name='email']" position="after">
+                    <field name="website"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
