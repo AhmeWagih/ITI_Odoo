@@ -24,7 +24,6 @@ class ResPartner(models.Model):
     def _check_related_patient_email(self):
         for partner in self:
             if partner.related_patient_id and partner.related_patient_id.email:
-                # Find if there is another partner with the same email as the related patient
                 duplicate = self.search([
                     ('email', '=', partner.related_patient_id.email),
                     ('id', '!=', partner.id)
