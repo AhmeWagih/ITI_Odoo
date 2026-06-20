@@ -7,10 +7,13 @@
     'author': 'Wagih',
     'depends': ['base', 'crm'],
     'data': [
+        'security/hms_security.xml',
+        'security/ir.model.access.csv',
         'views/hms_patient.xml',
         'views/hms_department.xml',
         'views/hms_doctor.xml',
         'views/res_partner.xml',
+        'reports/patient_report.xml',
     ],
     'installable': True,
     'application': True,

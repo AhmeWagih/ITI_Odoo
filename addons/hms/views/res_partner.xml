@@ -22,5 +22,15 @@
                 </xpath>
             </field>
         </record>
+        <record id="view_users_form_inherit_hms" model="ir.ui.view">
+            <field name="name">res.users.form.inherit.hms</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='login']" position="after">
+                    <field name="vat" string="Tax ID" required="1"/>
+                </xpath>
+            </field>
+        </record>
     </data>
 </odoo>
