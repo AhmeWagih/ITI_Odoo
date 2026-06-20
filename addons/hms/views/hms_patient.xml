@@ -8,6 +8,7 @@
                 <tree>
                     <field name="first_name"/>
                     <field name="last_name"/>
+                    <field name="email"/>
                     <field name="birth_date"/>
                     <field name="age"/>
                     <field name="department_id"/>
@@ -39,6 +40,7 @@
                                 <field name="birth_date"/>
                                 <field name="age"/>
                                 <field name="address"/>
+                                <field name="email"/>
                             </group>
                             <group>
                                 <field name="blood_type"/>
@@ -47,7 +49,8 @@
                                 <field name="department_id" domain="[('is_opened', '=', True)]"/>
                                 <field name="department_capacity"/>
                                 <field name="doctor_ids" widget="many2many_tags"
-                                       readonly="not department_id"/>
+                                       readonly="not department_id"
+                                       groups="hms.group_hms_manager"/>
                             </group>
                         </group>
                         <notebook>

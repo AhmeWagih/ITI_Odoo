@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class HmsPatient(models.Model):
@@ -20,7 +21,8 @@ class HmsPatient(models.Model):
     pcr = fields.Boolean(string='PCR')
     image = fields.Image(string='Image')
     address = fields.Text(string='Address')
-    age = fields.Integer(string='Age')
+    age = fields.Integer(string='Age', compute='_compute_age', store=True)
+    email = fields.Char(string='Email')
 
     department_id = fields.Many2one('hms.department', string='Department', domain=[('is_opened', '=', True)])
     department_capacity = fields.Integer(string='Department Capacity', related='department_id.capacity', readonly=True)
@@ -57,8 +59,28 @@ class HmsPatient(models.Model):
                 }
             }
 
-    @api.onchange('age')
-    def _onchange_age(self):
+    @api.depends('birth_date')
+    def _compute_age(self):
+        for rec in self:
+            if rec.birth_date:
+                today = fields.Date.today()
+                rec.age = today.year - rec.birth_date.year - ((today.month, today.day) < (rec.birth_date.month, rec.birth_date.day))
+            else:
+                rec.age = 0
+
+    @api.constrains('email')
+    def _check_email(self):
+        import re
+        for rec in self:
+            if rec.email:
+                if not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", rec.email):
+                    raise ValidationError("Invalid email address format.")
+                duplicate = self.search([('email', '=', rec.email), ('id', '!=', rec.id)])
+                if duplicate:
+                    raise ValidationError("The email address must be unique.")
+
+    @api.onchange('birth_date')
+    def _onchange_birth_date(self):
         if self.age and self.age < 30:
             self.pcr = True
             return {
